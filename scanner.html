@@ -278,9 +278,14 @@ async function startScanner() {
     await scanner.start(
       camera.id,
       {
-        fps: 10,
-        qrbox: { width: 250, height: 250 }
-      },
+  fps: 15,
+  qrbox: { width: 250, height: 250 },
+  videoConstraints: {
+    facingMode: "environment",
+    width: { ideal: 1920 },
+    height: { ideal: 1080 }
+  }
+},
       handleScan,
       () => {}
     );
