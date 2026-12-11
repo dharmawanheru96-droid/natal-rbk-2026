@@ -123,10 +123,7 @@
         HENTIKAN KAMERA
       </button>
 
-      <button class="back"
-        onclick="location.href='./'">
-        KEMBALI KE REGISTRASI
-      </button>
+  
     </section>
   </main>
 
@@ -147,7 +144,15 @@ function showStatus(message, type) {
   statusBox.textContent = message;
   statusBox.className = type || '';
 }
+function speak(message) {
+  window.speechSynthesis.cancel();
 
+  const voice = new SpeechSynthesisUtterance(message);
+  voice.lang = "id-ID";
+  voice.rate = 1;
+
+  window.speechSynthesis.speak(voice);
+}
 function callAPI(params) {
   return new Promise((resolve, reject) => {
     const callbackName =
@@ -216,6 +221,7 @@ async function handleScan(decodedText) {
         'KKA: ' + result.kka,
         'success'
       );
+      speak("Terima kasih. Check-in berhasil.");
     } else if (result.duplicate) {
       showStatus(
         'SUDAH CHECK-IN!\n' +
@@ -223,6 +229,7 @@ async function handleScan(decodedText) {
         result.name,
         'duplicate'
       );
+      speak("Anda sudah check-in sebelumnya.");
     } else {
       showStatus(
         result.message || 'QR TIDAK VALID.',
