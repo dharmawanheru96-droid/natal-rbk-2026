@@ -294,7 +294,13 @@ async function startScanner() {
     startButton.disabled = true;
     stopButton.disabled = false;
 
-    showStatus('Kamera aktif. Silakan scan QR peserta.', '');
+  showStatus(
+  'Kamera aktif.\n' +
+  'Daftar kamera:\n' +
+  cameras.map((c, i) => (i + 1) + '. ' + c.label).join('\n') +
+  '\nKamera terpilih: ' + camera.label,
+  ''
+);
 
   } catch (error) {
     showStatus(
