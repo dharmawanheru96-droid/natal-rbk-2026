@@ -135,6 +135,7 @@ let running = false;
 let processing = false;
 let lastToken = '';
 let lastScanTime = 0;
+let scannerPin = '';
 
 const statusBox = document.getElementById('status');
 const startButton = document.getElementById('startButton');
@@ -210,7 +211,7 @@ async function handleScan(decodedText) {
     const result = await callAPI({
   action: 'checkin',
   token: decodedText,
-  pin: document.getElementById('scannerPin').value
+ pin: scannerPin
 });
 
     if (result.success) {
@@ -261,7 +262,14 @@ processing = false;
 
 async function startScanner() {
   if (running) return;
+  const pinInput = document.getElementById('scannerPin');
 
+  if (!pinInput.value) {
+    showStatus('Masukkan PIN petugas terlebih dahulu.', 'error');
+    return;
+  }
+
+  scannerPin = pinInput.value;
   try {
     scanner = new Html5Qrcode('reader');
 
@@ -293,16 +301,11 @@ async function startScanner() {
     );
 
     running = true;
+    pinInput.style.display = 'none';
     startButton.disabled = true;
     stopButton.disabled = false;
 
-  showStatus(
-  'Kamera aktif.\n' +
-  'Daftar kamera:\n' +
-  cameras.map((c, i) => (i + 1) + '. ' + c.label).join('\n') +
-  '\nKamera terpilih: ' + camera.label,
-  ''
-);
+ showStatus('Kamera aktif. Silakan scan QR peserta.', '');
 
   } catch (error) {
     showStatus(
@@ -325,7 +328,9 @@ async function stopScanner() {
   running = false;
   processing = false;
   scanner = null;
-
+scannerPin = '';
+document.getElementById('scannerPin').style.display = 'block';
+document.getElementById('scannerPin').value = '';
   startButton.disabled = false;
   stopButton.disabled = true;
 
