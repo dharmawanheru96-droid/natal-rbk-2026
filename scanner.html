@@ -271,9 +271,11 @@ async function startScanner() {
       throw new Error('Kamera tidak ditemukan.');
     }
 
-    const camera = cameras.find(c =>
-      /back|rear|environment/i.test(c.label)
-    ) || cameras[cameras.length - 1];
+  const camera = cameras.find(c =>
+  /camera 0.*facing back/i.test(c.label)
+) || cameras.find(c =>
+  /back|rear|environment/i.test(c.label)
+) || cameras[cameras.length - 1];
 
     await scanner.start(
       camera.id,
